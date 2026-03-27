@@ -1,23 +1,715 @@
-<h1>Política de Privacidade</h1>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Pelada Manager</title>
+  <meta name="description" content="Política de Privacidade do aplicativo Pelada Manager. Saiba como seus dados são tratados." />
 
-<h3>Esta Política de Privacidade descreve como as informações são tratadas ao utilizar este aplicativo.</h3>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
 
-<ol>
-  <li>Coleta de Informações</li>
-   <p>Este aplicativo não coleta, armazena ou compartilha dados pessoais em servidores externos. Todas as informações utilizadas pelo aplicativo permanecem no próprio dispositivo do usuário.</p>
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────────────────── */
+    :root {
+      --green:      #00C853;
+      --green-dim:  #009624;
+      --gold:       #FFD700;
+      --gold-dim:   #b89a00;
+      --danger:     #FF4444;
+      --bg:         #0D1117;
+      --surface:    #161B22;
+      --surface-el: #1C2128;
+      --border:     #30363D;
+      --txt:        #E6EDF3;
+      --txt-muted:  #8B949E;
+      --radius:     12px;
+    }
 
-  <li>Uso de Anúncios</li>
-   <p>O aplicativo utiliza o serviço de anúncios do Google AdMob para exibir publicidade. O AdMob pode coletar automaticamente algumas informações, como identificadores do dispositivo e dados de uso, com o objetivo de fornecer anúncios mais relevantes. Essas informações são coletadas e processadas diretamente pelo Google, de acordo com a política de privacidade do próprio Google.</p>
+    /* ── RESET ──────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <li>Armazenamento de Dados</li>
-   <p>O aplicativo não realiza armazenamento de dados em servidores externos. Qualquer dado gerado durante o uso do aplicativo é mantido localmente no dispositivo do usuário.</p>
+    html { scroll-behavior: smooth; }
 
-  <li>Compartilhamento de Informações</li>
-   <p>O aplicativo não compartilha dados pessoais com terceiros. No entanto, serviços de terceiros, como o Google AdMob, podem coletar e processar dados conforme suas próprias políticas.</p>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  <li>Segurança</li>
-   <p>Como não há armazenamento externo de dados, o risco de exposição de informações é reduzido. Ainda assim, recomendamos que o usuário mantenha seu dispositivo protegido.</p>
+    /* ── NOISE TEXTURE OVERLAY ───────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
 
-  <li>Alterações nesta Política</li>
-   <p>Esta Política de Privacidade pode ser atualizada periodicamente. Recomendamos que o usuário revise este documento regularmente.</p>
-</ol>
+    /* ── HERO HEADER ────────────────────────────────────────────────────── */
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 24px 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,200,83,.18) 0%, transparent 70%);
+    }
+
+    /* Hex grid background */
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2300C853' stroke-width='0.4' opacity='0.12'/%3E%3Cpath d='M28 36 L56 52 L56 84 L28 100 L0 84 L0 52 Z' fill='none' stroke='%2300C853' stroke-width='0.4' opacity='0.12'/%3E%3C/svg%3E");
+      background-size: 56px 100px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,200,83,.1);
+      border: 1px solid rgba(0,200,83,.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .badge::before { content: '⚽'; font-size: 14px; }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--txt);
+      margin-bottom: 6px;
+    }
+
+    h1 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--txt-muted);
+      margin-top: 18px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .last-updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--txt-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      background: var(--surface-el);
+    }
+
+    .last-updated::before { content: '📅'; font-size: 12px; }
+
+    /* ── NAV DOTS ────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    nav ul {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      max-width: 800px;
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      display: block;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--txt-muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--txt);
+      border-bottom-color: var(--border);
+    }
+
+    nav a.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    /* ── LAYOUT ──────────────────────────────────────────────────────────── */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    /* ── SECTION ─────────────────────────────────────────────────────────── */
+    .section {
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(0,200,83,.1);
+      border: 1px solid rgba(0,200,83,.25);
+      border-radius: 6px;
+      padding: 3px 10px;
+      flex-shrink: 0;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--txt);
+      margin-bottom: 14px;
+    }
+
+    .section-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Accent left border */
+    .section-body::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--green);
+      border-radius: 3px 0 0 3px;
+    }
+
+    p {
+      color: var(--txt-muted);
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong {
+      color: var(--txt);
+      font-weight: 500;
+    }
+
+    /* ── BULLET LIST ─────────────────────────────────────────────────────── */
+    .bullet-list {
+      list-style: none;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--txt-muted);
+    }
+
+    .bullet-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ── HIGHLIGHT CARD ──────────────────────────────────────────────────── */
+    .highlight {
+      background: rgba(0,200,83,.07);
+      border: 1px solid rgba(0,200,83,.2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .highlight-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--txt);
+    }
+
+    /* ── WARNING CARD ────────────────────────────────────────────────────── */
+    .warning {
+      background: rgba(255,215,0,.06);
+      border: 1px solid rgba(255,215,0,.2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .warning p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--txt-muted);
+    }
+
+    .warning strong { color: var(--gold); }
+
+    /* ── LINK ────────────────────────────────────────────────────────────── */
+    a.inline-link {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-color: rgba(0,200,83,.4);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    a.inline-link:hover { text-decoration-color: var(--green); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--txt);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span { color: var(--green); }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--txt-muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--green);
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+
+    .footer-legal {
+      font-size: 12px;
+      color: var(--txt-muted);
+      line-height: 1.8;
+    }
+
+    /* ── SCROLL TO TOP ───────────────────────────────────────────────────── */
+    #top-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,200,83,.4);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 200;
+    }
+
+    #top-btn.show { opacity: 1; transform: none; }
+    #top-btn:hover { background: var(--green-dim); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      header { padding: 48px 20px 44px; }
+      main { padding: 40px 16px 72px; }
+      .section-body { padding: 18px 18px; }
+      nav a { padding: 12px 12px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="badge">Pelada Manager</div>
+      <h1>Política de<span>Privacidade</span></h1>
+      <p class="subtitle">
+        Transparência total sobre como o Pelada Manager trata as informações dos usuários.
+      </p>
+      <div class="last-updated">Última atualização: Janeiro de 2025</div>
+    </div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav>
+    <ul>
+      <li><a href="#dados" class="active">Dados</a></li>
+      <li><a href="#admob">AdMob</a></li>
+      <li><a href="#uso">Uso dos dados</a></li>
+      <li><a href="#lgpd">LGPD</a></li>
+      <li><a href="#retencao">Retenção</a></li>
+      <li><a href="#criancas">Crianças</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- 1. Dados Coletados -->
+    <section class="section" id="dados">
+      <div class="section-label">
+        <span class="section-number">01</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Informações Coletadas</h2>
+      <div class="section-body">
+        <div class="highlight">
+          <span class="highlight-icon">🔒</span>
+          <p><strong>Seus dados ficam 100% no seu dispositivo.</strong> O Pelada Manager não possui servidores próprios e não transmite suas informações para nenhum sistema externo.</p>
+        </div>
+        <p>
+          Os únicos dados armazenados são os que você insere voluntariamente no app:
+        </p>
+        <ul class="bullet-list">
+          <li>Nomes das peladas criadas</li>
+          <li>Nomes e níveis dos jogadores cadastrados</li>
+          <li>Estatísticas de partidas (gols, assistências, placar)</li>
+          <li>Preferências do app (tema claro/escuro, consentimento)</li>
+        </ul>
+        <p>
+          Todos esses dados são armazenados localmente usando o banco de dados <strong>Hive</strong>, que persiste apenas no armazenamento interno do seu aparelho. Nenhum dado é sincronizado em nuvem ou compartilhado com terceiros pelo aplicativo.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. AdMob -->
+    <section class="section" id="admob">
+      <div class="section-label">
+        <span class="section-number">02</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Anúncios — Google AdMob</h2>
+      <div class="section-body">
+        <p>
+          Para manter o aplicativo gratuito, utilizamos o <strong>Google AdMob</strong> para exibição de anúncios. O AdMob é um serviço de publicidade do Google e pode coletar, de forma independente, as seguintes informações:
+        </p>
+        <ul class="bullet-list">
+          <li>Identificadores de dispositivo (como Advertising ID)</li>
+          <li>Endereço IP e localização aproximada</li>
+          <li>Informações sobre o modelo e sistema operacional do aparelho</li>
+          <li>Dados de interação com os anúncios exibidos</li>
+        </ul>
+        <div class="warning">
+          <span class="highlight-icon">⚠️</span>
+          <p>
+            <strong>Atenção:</strong> A coleta de dados pelo AdMob é regida pela
+            <a href="https://policies.google.com/privacy" class="inline-link" target="_blank" rel="noopener">Política de Privacidade do Google</a>.
+            O Pelada Manager não tem acesso ou controle sobre esses dados.
+          </p>
+        </div>
+        <p>
+          Na primeira abertura do app, você é informado sobre o uso de anúncios e pode escolher entre <strong>anúncios personalizados</strong> (com base no seu perfil) ou <strong>anúncios não personalizados</strong> (genéricos). Essa escolha pode ser alterada a qualquer momento nas configurações do app.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Uso dos Dados -->
+    <section class="section" id="uso">
+      <div class="section-label">
+        <span class="section-number">03</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Finalidade do Uso dos Dados</h2>
+      <div class="section-body">
+        <p>
+          O Google AdMob pode utilizar os dados coletados exclusivamente para as seguintes finalidades:
+        </p>
+        <ul class="bullet-list">
+          <li>Exibir anúncios relevantes e personalizados ao perfil do usuário</li>
+          <li>Medir o desempenho e a eficácia dos anúncios exibidos</li>
+          <li>Detectar e prevenir fraudes publicitárias</li>
+          <li>Cumprir obrigações legais aplicáveis</li>
+        </ul>
+        <p>
+          O <strong>Pelada Manager em si</strong> não utiliza dados dos usuários para fins de análise, marketing, venda a terceiros ou qualquer outra finalidade que não seja o funcionamento do próprio app.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. LGPD -->
+    <section class="section" id="lgpd">
+      <div class="section-label">
+        <span class="section-number">04</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Seus Direitos — LGPD</h2>
+      <div class="section-body">
+        <p>
+          Em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>, você possui os seguintes direitos em relação aos seus dados pessoais:
+        </p>
+        <ul class="bullet-list">
+          <li><strong>Confirmação e acesso:</strong> saber quais dados são tratados</li>
+          <li><strong>Correção:</strong> solicitar a correção de dados incompletos ou imprecisos</li>
+          <li><strong>Anonimização ou eliminação:</strong> solicitar que dados desnecessários sejam removidos</li>
+          <li><strong>Portabilidade:</strong> receber seus dados em formato estruturado</li>
+          <li><strong>Revogação do consentimento:</strong> retirar a qualquer momento o consentimento concedido</li>
+          <li><strong>Oposição:</strong> opor-se ao tratamento em caso de descumprimento da lei</li>
+        </ul>
+        <div class="highlight">
+          <span class="highlight-icon">💡</span>
+          <p>
+            Como todos os seus dados de peladas e jogadores ficam armazenados localmente no dispositivo, você pode <strong>excluí-los a qualquer momento</strong> desinstalando o aplicativo ou limpando os dados do app em <em>Configurações → Apps → Pelada Manager → Limpar dados</em>.
+          </p>
+        </div>
+        <p>
+          Para exercer seus direitos em relação aos dados coletados pelo Google AdMob, visite as <a href="https://adssettings.google.com" class="inline-link" target="_blank" rel="noopener">Configurações de Anúncios do Google</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Retenção -->
+    <section class="section" id="retencao">
+      <div class="section-label">
+        <span class="section-number">05</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Retenção de Dados</h2>
+      <div class="section-body">
+        <p>
+          Os dados armazenados pelo Pelada Manager <strong>permanecem no dispositivo enquanto o aplicativo estiver instalado</strong>. Não há backup automático em nuvem nem transferência para servidores externos.
+        </p>
+        <p>
+          Os dados são removidos automaticamente quando:
+        </p>
+        <ul class="bullet-list">
+          <li>O aplicativo é desinstalado</li>
+          <li>O usuário limpa os dados do app nas configurações do sistema</li>
+          <li>O usuário exclui registros manualmente dentro do próprio app</li>
+        </ul>
+        <p>
+          Dados coletados pelo Google AdMob seguem a política de retenção própria do Google, descrita em sua <a href="https://policies.google.com/privacy" class="inline-link" target="_blank" rel="noopener">Política de Privacidade</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Crianças -->
+    <section class="section" id="criancas">
+      <div class="section-label">
+        <span class="section-number">06</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Crianças e Adolescentes</h2>
+      <div class="section-body">
+        <div class="warning">
+          <span class="highlight-icon">👶</span>
+          <p>
+            O Pelada Manager <strong>não é direcionado a crianças menores de 13 anos</strong> e não coleta intencionalmente dados pessoais de menores. Caso você seja responsável por uma criança e identifique que dados foram fornecidos ao app, entre em contato para que possamos orientar sobre a remoção dos dados locais.
+          </p>
+        </div>
+        <p>
+          Para usuários entre 13 e 18 anos, recomendamos que o uso do aplicativo ocorra com conhecimento e supervisão dos pais ou responsáveis legais.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Contato -->
+    <section class="section" id="contato">
+      <div class="section-label">
+        <span class="section-number">07</span>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Contato</h2>
+      <div class="section-body">
+        <p>
+          Em caso de dúvidas, solicitações ou reclamações relacionadas a esta Política de Privacidade, entre em contato através da página do aplicativo na loja onde foi baixado:
+        </p>
+        <ul class="bullet-list">
+          <li>Google Play Store — seção "Contatar o desenvolvedor"</li>
+          <li>Apple App Store — seção "Suporte do app"</li>
+        </ul>
+        <p>
+          Nos comprometemos a responder todas as solicitações dentro do prazo de <strong>15 dias úteis</strong>, conforme previsto na LGPD.
+        </p>
+        <div class="highlight">
+          <span class="highlight-icon">📋</span>
+          <p>Esta política pode ser atualizada periodicamente. Recomendamos verificar esta página regularmente. Mudanças significativas serão comunicadas dentro do aplicativo.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">⚽ Pelada <span>Manager</span></div>
+      <p class="footer-tagline">Gerencie sua pelada. Seus dados, no seu celular.</p>
+      <div class="footer-divider"></div>
+      <p class="footer-legal">
+        © 2025 Pelada Manager · Todos os direitos reservados<br />
+        Desenvolvido em conformidade com a LGPD (Lei nº 13.709/2018)<br />
+        <a href="https://policies.google.com/privacy" class="inline-link" target="_blank" rel="noopener">Política de Privacidade do Google</a>
+        &nbsp;·&nbsp;
+        <a href="https://adssettings.google.com" class="inline-link" target="_blank" rel="noopener">Configurações de Anúncios</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="top-btn" title="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    // ── Intersection Observer — fade-in sections ──────────────────────────
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    // ── Active nav link on scroll ─────────────────────────────────────────
+    const navLinks = document.querySelectorAll('nav a');
+    const sectionEls = document.querySelectorAll('main section[id]');
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = e.target.id;
+            navLinks.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    sectionEls.forEach((s) => navObserver.observe(s));
+
+    // ── Back to top button visibility ─────────────────────────────────────
+    const topBtn = document.getElementById('top-btn');
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 320);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
